@@ -247,6 +247,7 @@ function Invoke-AutoGenKey {
                 $tmp = 'IISKeyRotate_' + ($Sid -replace '-', '_')
                 $p = Start-Process -FilePath "$SysDir\reg.exe" -ArgumentList "load `"HKU\$tmp`" `"$hive`"" -Wait -PassThru -WindowStyle Hidden
                 if ($p.ExitCode -eq 0) { $root = $tmp; $loaded = $tmp }
+                else { throw "registry load failed for $Sid (exit $($p.ExitCode))" }
             }
         }
     }
