@@ -32,16 +32,16 @@ Each step prints a timestamped status line, and its output shows as it runs. Ins
 
 ![Map of visits to the IIS2heal one-liner by city, with counts by Windows version](docs/usage-map.png)
 
-As of December 14, 2026, 11:04 AM ET, the `a.xon.ac/iis2heal` short link had 1,824 visits from 40 states, 1,751 of them from PowerShell. Grouped by place and Windows version, the runs come from about 426 servers:
+As of December 15, 2026, 5:35 PM ET, the `a.xon.ac/iis2heal` short link had 2,536 visits from 41 states, 2,444 of them from PowerShell. Grouped by place and Windows version, the runs come from about 536 servers:
 
 | Servers | Count |
 |---|---|
-| Healed between runs: on an older build at first, on the December cumulative update in a later run | 118 |
-| Already on the December cumulative update at their first run | 194 |
-| Not yet seen on the December cumulative update | 114 |
-| Total (estimate) | 426 |
+| Healed between runs: on an older build at first, on the December cumulative update in a later run | 143 |
+| Already on the December cumulative update at their first run | 257 |
+| Not yet seen on the December cumulative update | 136 |
+| Total (estimate) | 536 |
 
-Another 20 runs came from Server 2012 R2, which has no fix; the wrapper reports those servers as out of scope.
+Another 29 runs came from Server 2012 R2, which has no fix; the wrapper reports those servers as out of scope.
 
 How this is counted: the short link's visit log records a city-level location (from the IP address) and the user agent, not IP addresses or server names. A "server" here is one place plus one Windows version, so several servers behind the same office or cloud region count as one, and the total is likely low. The version in Windows PowerShell's user agent moves with the December 8 cumulative update, but not with the December 10 out-of-band update or the .NET update, so "on the December cumulative update" is the closest these numbers get to "fixed"; the wrapper's own checks decide whether all three fixes are in effect. A server "not yet seen" on it may have been patched without running the one-liner again. Runs that use the full GitHub address, or a single script, aren't counted.
 
