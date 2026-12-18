@@ -73,8 +73,7 @@
     published indicators, per-CVE patch state, Defender detections, ViewState failures and crash checks; reads IIS
     logs by their #Fields line, so custom field orders and IPv6 clients work; lists the earliest exploit request.
     Runs on Windows PowerShell 5.1 as Administrator / SYSTEM. Read-only.
-    Run it:  irm a.xon.ac/iishunt | iex   (short link; works from inside the US only)
-             irm https://raw.githubusercontent.com/axoncs/IIS2heal/refs/heads/main/Find-IISCompromise.ps1 | iex
+    Run it:  irm https://raw.githubusercontent.com/KeyNet-Technologies/IIS2heal/refs/heads/main/Find-IISCompromise.ps1 | iex
     Secure-IISServer.ps1 1.7 and later can run it for you once all fixes are in effect (Hunt = true).
     Optional environment variables (Datto RMM component variables work the same way):
       SinceDate   - start of the hunt window, yyyy-MM-dd (default 2026-12-08)
@@ -298,7 +297,7 @@ Add-Finding INFO 'Patch: NemesIIS (CVE-2026-142748)' $state.NemesIIS
 Add-Finding INFO 'Patch: IIS2Bleed (CVE-2026-145705)' $state.IIS2Bleed
 Add-Finding INFO 'Patch: CVE-2026-105519' $state.Bypass
 foreach ($k in 'NemesIIS', 'IIS2Bleed', 'Bypass') {
-    if ($state[$k] -like 'NOT PATCHED*') { Add-Finding REVIEW 'Not patched' "$k : $($state[$k]). Patch and restart first (irm a.xon.ac/iis2heal | iex); this server is still exposed." }
+    if ($state[$k] -like 'NOT PATCHED*') { Add-Finding REVIEW 'Not patched' "$k : $($state[$k]). Patch and restart first (irm https://raw.githubusercontent.com/KeyNet-Technologies/IIS2heal/refs/heads/main/Secure-IISServer.ps1 | iex); this server is still exposed." }
 }
 Add-Finding INFO 'Patch detail' 'For the exact per-component check, run the Verify-CVE-* scripts in the IIS2heal repository.'
 

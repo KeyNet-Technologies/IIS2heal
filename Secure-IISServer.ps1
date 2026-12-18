@@ -53,8 +53,7 @@
     COMPROMISE_SUSPECTED means exactly what it says.
 
     In a console it asks everything it needs; no variables required. Run PowerShell as administrator, then:
-      irm a.xon.ac/iis2heal | iex          (short link; works from inside the US only)
-      irm https://raw.githubusercontent.com/axoncs/IIS2heal/refs/heads/main/Secure-IISServer.ps1 | iex
+      irm https://raw.githubusercontent.com/KeyNet-Technologies/IIS2heal/refs/heads/main/Secure-IISServer.ps1 | iex
 
     Options (Datto RMM component variables; in a console they skip the matching question):
       RebootAfter = true|false      restart 5 minutes after an install that needs it (Datto default: don't restart)
@@ -67,7 +66,7 @@
       ResultUDF   = 1..30           write the summary line to that Datto RMM UDF
 
     Anyone who can change the scripts in the repository can run code as SYSTEM on every server this runs on.
-    Keep the GitHub repository and the short-link service locked down.
+    Keep the GitHub repository locked down.
 
 .NOTES
     Version 1.8, 2026-12-11. 1.8: when the compromise check's only HIGH findings are scanner tests (code ran but only

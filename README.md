@@ -20,6 +20,9 @@ irm a.xon.ac/iis2heal | iex
 irm https://raw.githubusercontent.com/axoncs/IIS2heal/refs/heads/main/Secure-IISServer.ps1 | iex
 ```
 
+The commands and short links in this README point to the public upstream project. The KeyNet wrapper and Datto
+component instead download their step scripts from the KeyNet fork's `main` branch.
+
 It asks up to three questions, so you don't need to set any variables:
 
 1. **At the start:** whether to restart the server automatically if an update needs it. Users who are signed in get a 5-minute warning.
@@ -60,6 +63,8 @@ The wrapper downloads the other scripts from this repository each time it runs. 
 | [`Remediate-CVE-2026-105519.ps1`](Remediate-CVE-2026-105519.ps1) | `a.xon.ac/fix2026105519` | CVE-2026-105519 fix: downloads the December 10 out-of-band cumulative update from the Microsoft Update Catalog, checks its SHA-1 and installs it (on Server 2016, the December servicing stack first if it's missing) | Yes |
 | [`Rotate-IISMachineKey.ps1`](Rotate-IISMachineKey.ps1) | `a.xon.ac/iiskeyrotate` | Reports machine keys and connection-string passwords. Rotates the keys only after you confirm. | Only if you confirm |
 | [`Find-IISCompromise.ps1`](Find-IISCompromise.ps1) | `a.xon.ac/iishunt` | Looks for signs that any of the three flaws was used against the server. The wrapper runs it if you say yes (or `Hunt` = `true`); see [Checking for compromise](#checking-for-compromise). | No |
+
+For Windows 11 25H2 build 26200, [`Rotate-IISMachineKey-Windows11.ps1`](Rotate-IISMachineKey-Windows11.ps1) is a separate, standalone rotation script. It requires the IIS2Bleed fix (build 26200.10248 or later) and no pending reboot; `Force` cannot bypass the patch gate. Run it as administrator with `$env:Apply = 'false'` for a report, then review the impact and backups before running again with `$env:Apply = 'true'`. It is not invoked by the server wrapper or included in the Datto component. Rotation stops IIS, signs users out, and can make encrypted data unreadable; coordinate shared keys and confirm the application has a recovery plan first.
 
 To run one script on its own, swap in its file name:
 
